@@ -47,25 +47,25 @@ export function totalMonths(plan: UsdPlan): number {
 }
 
 // ─── Descargas oficiales ────────────────────────────────────────────────
-// Verificado el 7 nov 2026:
-//   - bit.ly/stv0906  → StellaTv_26.9.6_80916.apk      (200, application/octet-stream)
-//   - bit.ly/4hPAZEM  → Stella_mobile_26.9.2_224.apk   (200, application/octet-stream)
-//   - Downloader 1398148 → mismo APK de TV 26.9.6
-//   - Downloader 1527904 → mismo APK móvil 26.9.2
-//   - Downloader 8821026 → Stella_tv_26.7.0.apk (versión anterior; NO publicar como vigente)
+// Verificado el 28 dic 2026:
+//   - bit.ly/stv011226 (en minúsculas; en mayúsculas da 404) → StellaTv_26.12.1.apk
+//   - APK móvil: enlace directo a StellaTv_Mobile_26.12.2.apk (versión fija en la URL)
+//   - Downloader 1155370 → StellaTv_26.12.1.apk
+//   - Downloader 5588923 → StellaTv_Mobile_26.12.2.apk
+//   - Downloader 8821026 → versión anterior; NO publicar como vigente
 // Si cambia una versión o un enlace, actualizar SOLO este bloque y la fecha.
 export const DOWNLOADS = {
-  updated: '2026-11-07',
-  updatedLabel: 'noviembre de 2026',
+  updated: '2026-12-28',
+  updatedLabel: 'diciembre de 2026',
   tv: {
-    version: '26.9.6',
-    apkUrl: 'https://bit.ly/stv0906',
-    downloaderCode: '1398148',
+    version: '26.12.1',
+    apkUrl: 'https://bit.ly/stv011226',
+    downloaderCode: '1155370',
   },
   mobile: {
-    version: '26.9.2',
-    apkUrl: 'https://bit.ly/4hPAZEM',
-    downloaderCode: '1527904',
+    version: '26.12.2',
+    apkUrl: 'https://d.jqovfixorvpqsiqpjuxs.com/StellaTv_Mobile_26.12.2.apk',
+    downloaderCode: '5588923',
   },
   // Códigos que la gente todavía busca en Google ("8821026" tiene impresiones
   // en Search Console). Se mencionan solo para aclarar que están reemplazados.
