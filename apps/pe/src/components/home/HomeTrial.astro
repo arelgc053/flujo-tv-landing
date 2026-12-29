@@ -1,0 +1,24 @@
+---
+// Prueba de 2 horas: solo televisores compatibles (dato del negocio, dic 2026).
+import { WA } from '../../homeData';
+import Icon from './Icon.astro';
+---
+<section class="h-prueba" id="prueba" aria-labelledby="prueba-t">
+  <div class="h-ancho h-prueba__fila">
+    <div>
+      <h2 id="prueba-t">Prueba gratis 2&nbsp;horas en tu televisor</h2>
+      <p>Comprueba cómo se ve en tu casa y con tu internet antes de contratar.</p>
+    </div>
+    <div class="h-prueba__pedir">
+      <ul class="h-oks">
+        <li><Icon name="ok" size={22} />Para Android TV, Google TV y Fire Stick</li>
+        <li class="h-oks__no"><Icon name="no" size={22} />No disponible en celulares, computadoras ni equipos incompatibles</li>
+      </ul>
+      <a href={WA.prueba} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa" data-track-location="prueba">
+        <Icon name="wa" size={22} />
+        Solicitar prueba gratuita
+      </a>
+      <a href="#dispositivos" class="h-enlace">¿No sabes si tu televisor es compatible?</a>
+    </div>
+  </div>
+</section>

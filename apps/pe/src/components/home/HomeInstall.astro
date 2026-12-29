@@ -1,0 +1,174 @@
+---
+// Instalación: A) elegir el equipo, B) ver el video si existe, C) seguir los pasos escritos,
+// D) pedir ayuda. Los equipos, videos y pasos están en homeData.ts; versiones, códigos y
+// enlaces vienen de DOWNLOADS (shared/data/stella.ts): no escribirlos aquí.
+//
+// El selector son <input type="radio">: el panel elegido se muestra con CSS (:checked), así que
+// funciona sin JavaScript y todos los pasos están en el HTML.
+import { DOWNLOADS, PRODUCT_NAME } from '@shared/data/stella';
+import { EQUIPOS, WA } from '../../homeData';
+import { PE_INSTALL_PATH } from '../../site';
+import HomeInstallPanel from './HomeInstallPanel.astro';
+import Icon from './Icon.astro';
+
+const { tv, mobile, legacyCodes, updatedLabel } = DOWNLOADS;
+
+// Dibujos de cada equipo: ayudan a reconocerlo aunque no se sepa cómo se llama.
+const dibujo: Record<string, string> = {
+  'android-tv': '<rect class="r" x="8" y="7" width="80" height="49" rx="6"/><path d="M33 65h30M48 56v9"/><path class="s" d="M42.5 23v17l14.5-8.5z"/>',
+  'google-tv': '<rect class="r" x="8" y="7" width="80" height="49" rx="6"/><path d="M33 65h30M48 56v9M19 19h20"/><path class="s" d="M19 32h12v11H19zM42 32h12v11H42zM65 32h12v11H65z"/>',
+  'fire-tv': '<rect class="r" x="7" y="26" width="42" height="20" rx="6"/><path d="M49 30.5h9v11h-9M16 36h.01"/><rect class="r" x="70" y="8" width="19" height="56" rx="9"/><circle cx="79.5" cy="21" r="4.5"/><path d="M76 34h.01M83 34h.01M76 42h.01M83 42h.01M76 50h.01M83 50h.01"/>',
+  'tv-box': '<path d="M22 34 15 12M74 34l7-22"/><rect class="r" x="8" y="34" width="80" height="25" rx="7"/><path d="M19 46.5h.01M58 46.5h18"/>',
+  celular: '<rect class="r" x="12" y="7" width="46" height="58" rx="7"/><rect class="t" x="52" y="23" width="28" height="44" rx="6"/><path d="M63 60h6M30 57h10"/>',
+  duda: '<rect class="r" x="8" y="7" width="80" height="49" rx="6"/><path d="M33 65h30M48 56v9M41.5 25.5a6.5 6.5 0 1 1 9.4 5.8c-1.9 1-2.9 2.2-2.9 4.2M48 42.5h.01"/>',
+};
+---
+<section class="h-sec h-sec--hondo" id="dispositivos" aria-labelledby="equipos-t">
+  <div class="h-ancho">
+    <div class="h-tit">
+      <h2 id="equipos-t">¿Dónde quieres utilizar {PRODUCT_NAME}?</h2>
+      <p>Elige tu equipo y sigue los pasos. En Android&nbsp;TV y Google&nbsp;TV también hay video.</p>
+    </div>
+
+    <div class="h-equipos" role="group" aria-labelledby="equipos-t">
+      {EQUIPOS.map(e => (
+        <>
+          <label class="h-equipo">
+            <input type="radio" name="equipo" value={e.id} class="h-oculto" autocomplete="off" />
+            <svg class="h-equipo__dibujo" viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" set:html={dibujo[e.id]} />
+            <span class="h-equipo__txt">
+              <strong>{e.nombre}</strong>
+              {e.video && <span class="h-equipo__video"><Icon name="play" size={16} />Con video</span>}
+              <span>{e.desc}</span>
+            </span>
+            <span class="h-equipo__marca"><Icon name="ok" size={18} /></span>
+          </label>
+          <HomeInstallPanel equipo={e} />
+        </>
+      ))}
+      <a href={WA.noSeMiTv} target="_blank" rel="noopener noreferrer" class="h-equipo" data-track-location="no-se-mi-tv">
+        <svg class="h-equipo__dibujo" viewBox="0 0 96 72" width="96" height="72" aria-hidden="true" set:html={dibujo.duda} />
+        <span class="h-equipo__txt">
+          <strong>No sé qué sistema tiene mi televisor</strong>
+          <span>Te ayudamos por WhatsApp</span>
+        </span>
+        <Icon name="wa" size={26} class="h-equipo__wa" />
+      </a>
+    </div>
+    <script is:inline>
+      // En tablet y computadora el primer equipo se muestra de entrada; en celular se elige primero.
+      if (matchMedia('(min-width: 640px)').matches) document.querySelector('.h-equipos input').checked = true;
+    </script>
+
+    <div class="h-aviso">
+      <h3>¿Tu televisor es Samsung, LG o Roku?</h3>
+      <p>
+        Samsung (Tizen), LG (webOS) y Roku no permiten instalar {PRODUCT_NAME} de forma nativa. Puedes usarla en ese
+        televisor si conectas por HDMI un TV Box Android, un Fire&nbsp;Stick o un dispositivo con Google&nbsp;TV.
+        Tampoco hay versión para iPhone ni iPad.
+      </p>
+      <a href={WA.compatibilidad} target="_blank" rel="noopener noreferrer" class="h-enlace" data-track-location="compatibilidad">Consultar si mi equipo es compatible</a>
+    </div>
+
+    <div class="h-desc" id="descargas">
+      <div class="h-desc__t">
+        <h2>Descargar {PRODUCT_NAME} – Instalación y códigos actualizados</h2>
+        <p>Si ya sabes instalarla, aquí tienes los datos vigentes, verificados en {updatedLabel}. Para entrar necesitas una cuenta activa.</p>
+      </div>
+
+      <div class="h-desc__caja">
+        <h3>{PRODUCT_NAME} para televisores</h3>
+        <p class="h-desc__meta">Versión {tv.version} · Android TV, Google TV, Fire TV y TV Box</p>
+        <p class="h-codigo">
+          <span>Código Downloader</span>
+          <strong>{tv.downloaderCode}</strong>
+          <button type="button" data-copy={tv.downloaderCode} data-track="downloader_code_copy" data-track-label="tv">Copiar</button>
+        </p>
+        <a href={tv.apkUrl} class="h-enlace" rel="nofollow noopener" data-track="apk_download" data-track-label="tv">Descargar APK para TV (v{tv.version})</a>
+      </div>
+
+      <div class="h-desc__caja">
+        <h3>{PRODUCT_NAME} para Android móvil</h3>
+        <p class="h-desc__meta">Versión {mobile.version} · Celulares y tablets Android</p>
+        <a href={mobile.apkUrl} class="h-btn h-btn--claro" rel="nofollow noopener" data-track="apk_download" data-track-label="mobile">
+          <Icon name="baja" size={22} />
+          Descargar APK para celular
+        </a>
+        <p>Código alternativo para Downloader: <strong>{mobile.downloaderCode}</strong>. Es opcional: en el celular basta con el APK directo.</p>
+      </div>
+
+      <p class="h-nota h-desc__nota">
+        {legacyCodes.length > 0 && (
+          <><strong>¿Buscabas el código {legacyCodes.join(' o ')}?</strong> Es un código anterior. Hoy corresponde usar <strong>{tv.downloaderCode}</strong> en televisores. </>
+        )}
+        <a href={PE_INSTALL_PATH} class="h-enlace">Ver la guía completa por dispositivo</a>
+      </p>
+      <p class="h-oculto" role="status" id="copiaAviso"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ── Videos: el reproductor se crea al tocar "Ver el video" y se quita al cambiar de equipo ──
+  let abierto: { marco: HTMLIFrameElement; enlace: HTMLAnchorElement } | null = null;
+  const cerrarVideo = () => {
+    abierto?.marco.replaceWith(abierto.enlace);
+    abierto = null;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('.h-video__ver').forEach(enlace => {
+    enlace.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      cerrarVideo();
+      const marco = document.createElement('iframe');
+      marco.src = `${enlace.href}?autoPlay=true&playerColor=1b8fb5`;
+      marco.title = enlace.dataset.titulo ?? 'Video';
+      marco.allow = 'autoplay';
+      marco.allowFullscreen = true;
+      enlace.replaceWith(marco);
+      marco.focus();
+      abierto = { marco, enlace };
+    });
+  });
+
+  // ── Elegir equipo en celular ──
+  // El panel se abre debajo de la opción y el anterior se cierra: sin esto, la página saltaría.
+  const equipos = document.querySelector<HTMLElement>('.h-equipos');
+  const enCelular = matchMedia('(max-width: 639px)');
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+  let altura: number | null = null;
+  equipos?.addEventListener('click', e => {
+    const opcion = (e.target as Element).closest('label');
+    if (opcion && !(e.target instanceof HTMLInputElement)) altura = opcion.getBoundingClientRect().top;
+  }, true);
+  equipos?.addEventListener('change', e => {
+    cerrarVideo();
+    const opcion = (e.target as Element).closest('label');
+    if (opcion && enCelular.matches) {
+      if (altura !== null) scrollBy({ top: opcion.getBoundingClientRect().top - altura, behavior: 'instant' });
+      opcion.scrollIntoView({ block: 'start', behavior: sinMovimiento.matches ? 'instant' : 'smooth' });
+    }
+    altura = null;
+  });
+
+  // ── Copiar el código ──
+  const aviso = document.getElementById('copiaAviso');
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach(boton => {
+    boton.addEventListener('click', async () => {
+      const codigo = boton.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(codigo);
+      } catch {
+        const t = document.createElement('textarea');
+        t.value = codigo;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); } catch { /* sin portapapeles: el código igual está a la vista */ }
+        t.remove();
+      }
+      boton.textContent = 'Copiado';
+      if (aviso) aviso.textContent = `Código ${codigo} copiado`;
+      setTimeout(() => { boton.textContent = 'Copiar'; if (aviso) aviso.textContent = ''; }, 2500);
+    });
+  });
+</script>

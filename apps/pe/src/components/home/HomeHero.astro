@@ -1,0 +1,96 @@
+---
+// Primera pantalla. El televisor ES el menú: sus tres opciones son los tres
+// caminos del visitante (planes, instalar, prueba). Sin fotos: carga al instante.
+//
+// El texto del H1 es el que ya estaba posicionado; no cambiarlo sin revisar el SEO.
+import { SCREENS } from '@shared/data/stella';
+import { STELLA } from '../../stella.config';
+import { PRICE_FROM, WA } from '../../homeData';
+import Icon from './Icon.astro';
+
+const caminos = [
+  { href: '#planes', icon: 'precio', title: 'Ver planes y precios', desc: `Desde ${PRICE_FROM} al mes`, principal: true },
+  { href: '#dispositivos', icon: 'baja', title: 'Cómo instalar la aplicación', desc: 'Elige tu televisor o tu celular' },
+  { href: WA.prueba, icon: 'wa', title: 'Solicitar prueba gratuita', desc: '2 horas en Android TV, Google TV o Fire Stick', whatsapp: true },
+];
+
+// Líneas de oleaje del fondo (la ola del logo): se calculan al compilar, ~1 KB.
+const oleaje = Array.from({ length: 9 }, (_, i) => {
+  const medio = 380;
+  const centro = 64 + i * 42;
+  let x = -260 - i * 58;
+  let y = centro;
+  let d = `M${x} ${y}`;
+  for (let k = 0; x < 1500; k++) {
+    const nx = x + medio;
+    const alto = (34 - i * 2) * (0.35 + 0.75 * Math.max(0, nx / 1440));
+    const ny = Math.round(centro + (k % 2 ? alto : -alto));
+    d += `C${Math.round(x + medio * 0.364)} ${y} ${Math.round(nx - medio * 0.364)} ${ny} ${nx} ${ny}`;
+    x = nx;
+    y = ny;
+  }
+  return { d, o: (0.5 - i * 0.045).toFixed(2) };
+});
+---
+<header class="h-hero" id="inicio">
+  <svg class="h-hero__oleaje" viewBox="0 0 1440 460" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <linearGradient id="g-ola" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4fcfe8" stop-opacity="0" />
+      <stop offset=".38" stop-color="#4fcfe8" stop-opacity=".1" />
+      <stop offset=".62" stop-color="#4fcfe8" stop-opacity=".6" />
+      <stop offset="1" stop-color="#2f7fd0" stop-opacity=".9" />
+    </linearGradient>
+    {oleaje.map(l => <path d={l.d} stroke="url(#g-ola)" opacity={l.o} vector-effect="non-scaling-stroke" />)}
+  </svg>
+
+  <div class="h-ancho h-hero__fila">
+    <div class="h-hero__texto">
+      <p class="h-hero__marca">Oleada TV · Televisión por internet</p>
+      <h1>
+        {STELLA.brand} para tu hogar<br />
+        <em>activación simple y soporte real</em>
+      </h1>
+      <p class="h-hero__sub">
+        Más de 1,000 canales, cine, series y deportes en vivo en Full&nbsp;HD.
+        Contratas con <strong>Oleada TV</strong> y ves con la aplicación <strong>Stella TV</strong>.
+      </p>
+    </div>
+
+    <nav class="h-tele" aria-labelledby="tele-pregunta" data-track-location="hero">
+      <div class="h-tele__pantalla">
+        <p class="h-tele__pregunta" id="tele-pregunta">¿Qué quieres hacer?</p>
+        <ul>
+          {caminos.map(c => (
+            <li>
+              <a
+                href={c.href}
+                class:list={['h-tele__opcion', { 'h-tele__opcion--principal': c.principal, 'h-tele__opcion--wa': c.whatsapp }]}
+                {...(c.whatsapp ? { target: '_blank', rel: 'noopener noreferrer', 'data-track-location': 'hero-prueba' } : {})}
+              >
+                <span class="h-tele__icono"><Icon name={c.icon} size={26} /></span>
+                <span class="h-tele__txt">
+                  <strong>{c.title}</strong>
+                  <span>{c.desc}</span>
+                </span>
+                <Icon name="sigue" size={22} class="h-tele__flecha" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <span class="h-tele__pie" aria-hidden="true"></span>
+    </nav>
+
+    <div class="h-hero__datos">
+      <ul class="h-oks">
+        <li><Icon name="ok" size={20} />{SCREENS.min} o {SCREENS.max} pantallas a la vez, según el plan</li>
+        <li><Icon name="ok" size={20} />Sin contratos ni permanencia</li>
+        <li><Icon name="ok" size={20} />Ayuda por WhatsApp</li>
+      </ul>
+      <p>
+        En Perú pagas con <strong>Yape o Plin</strong>. ¿Estás en otro país?
+        <a href="#pagos" class="h-enlace">Consulta cómo pagar</a>.
+      </p>
+    </div>
+  </div>
+</header>

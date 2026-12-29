@@ -13,11 +13,11 @@ type HowItWorksContent = {
 export const seoContent: Record<string, { howItWorks: HowItWorksContent }> = {
   home: {
     howItWorks: {
-      subtitle: 'Activación guiada, soporte cercano y entretenimiento listo hoy',
+      subtitle: 'Te acompañamos por WhatsApp en cada paso.',
       steps: [
-        { step: '01', title: 'Escríbenos', desc: 'Cuéntanos qué dispositivo usas y te recomendamos la forma más rápida de activarlo.' },
-        { step: '02', title: 'Confirma tu acceso', desc: 'Te indicamos el plan, el método de pago disponible y validamos tu activación por WhatsApp.' },
-        { step: '03', title: 'Recibe soporte', desc: 'Te acompañamos en la instalación, actualización y cualquier consulta para que empieces sin complicarte.' },
+        { step: '01', title: 'Comprueba e instala', desc: 'Comprueba que tu equipo sea compatible e instala Stella TV. Si tienes dudas, cuéntanos qué dispositivo usas y te ayudamos.' },
+        { step: '02', title: 'Elige tu plan y coordina el pago', desc: 'Escríbenos por WhatsApp con el plan que quieres. Te confirmamos el monto y el método de pago antes de que pagues.' },
+        { step: '03', title: 'Recibe tu usuario y contraseña', desc: 'Cuando el pago está confirmado y la cuenta activada, te los enviamos por WhatsApp para que ingreses.' },
       ],
     },
   },

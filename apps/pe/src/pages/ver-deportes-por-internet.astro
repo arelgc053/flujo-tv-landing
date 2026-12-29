@@ -19,6 +19,7 @@ import { PE_FOOTER_PAGES, PE_SITE_LINKS, PE_SUBPAGE_NAV, PE_INSTALL_PATH } from 
 import InternalSeoLinks from '../components/InternalSeoLinks.astro';
 import { internalSeoLinks, seoContent } from '../seoContent';
 import { STELLA } from '../stella.config';
+import { SCREENS } from '@shared/data/stella';
 
 const pageSeo = seoContent.verDeportesPorInternet;
 const monthly = STELLA.plans[0];
@@ -52,7 +53,7 @@ const faqItems = [
   },
   {
     q: '¿Puedo ver más de un deporte al mismo tiempo?',
-    a: 'Cada cuenta incluye 3 pantallas simultáneas — puedes ver distintos contenidos a la vez en distintos dispositivos.',
+    a: `Los planes de ${SCREENS.minPlans} meses incluyen ${SCREENS.min} pantallas simultáneas y los de ${SCREENS.maxPlans} meses, ${SCREENS.max} — puedes ver distintos contenidos a la vez en distintos dispositivos.`,
   },
   {
     q: '¿Cómo activo el servicio para empezar a ver deportes hoy?',

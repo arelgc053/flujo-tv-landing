@@ -1,0 +1,70 @@
+---
+// Confianza: qué se confirma antes de pagar, en qué se ayuda después y la comparación
+// con el cable. Solo hechos del proceso de venta: nada de cifras de clientes, reseñas,
+// tiempos de respuesta ni 24/7.
+import { STELLA } from '../../stella.config';
+import { PRICE_FROM, WA } from '../../homeData';
+import Icon from './Icon.astro';
+
+const antes = [
+  { title: 'Si tu equipo es compatible', desc: 'Revisamos si tu TV, TV Box o celular es Android. Si no lo es (Samsung, LG, Roku, iPhone), te decimos qué opción necesitas antes de pagar.' },
+  { title: 'El importe exacto', desc: 'Los precios están en dólares. Te confirmamos el monto final antes de que pagues; en Perú, en soles.' },
+  { title: 'Cómo se instala', desc: 'Te pasamos el código o el APK vigente y te acompañamos paso a paso por el mismo chat.' },
+  { title: 'Sin permanencia', desc: 'Pagas solo el plan que eliges y renuevas cuando quieras.' },
+];
+const despues = [
+  'Atención personalizada por WhatsApp',
+  'Orientación para escoger tu plan',
+  'Ayuda con la instalación y los cambios de equipo',
+  'Instrucciones claras para entrar con tu usuario y contraseña',
+  'Soporte durante toda tu suscripción',
+  'Ayuda para renovar tu plan',
+];
+
+const filas = [
+  { label: 'Precio mensual', stella: `Desde ${PRICE_FROM}`, cable: 'Según operador y paquete' },
+  { label: 'Contrato mínimo', stella: 'Sin permanencia', cable: 'Suele exigir permanencia' },
+  { label: 'Instalación', stella: 'Por WhatsApp, sin técnico', cable: 'Visita técnica' },
+  { label: 'Dispositivos', stella: 'TV, celular y tablet Android', cable: 'Decodificador en la TV' },
+  { label: 'Activación', stella: 'Al confirmar tu pago', cable: 'Según agenda del técnico' },
+  { label: 'Soporte', stella: 'Por WhatsApp', cable: 'Call center' },
+];
+---
+<section class="h-sec h-sec--hondo" id="antes-de-pagar" aria-labelledby="antes-t">
+  <div class="h-ancho">
+    <div class="h-conf">
+      <div>
+        <h2 id="antes-t">Antes de pagar, te confirmamos todo</h2>
+        <ul class="h-conf__lista">
+          {antes.map(a => <li><Icon name="ok" size={22} /><div><h3>{a.title}</h3><p>{a.desc}</p></div></li>)}
+        </ul>
+      </div>
+      <div class="h-conf__contigo">
+        <h2>Y después seguimos contigo</h2>
+        <ul class="h-oks">
+          {despues.map(d => <li><Icon name="ok" size={22} />{d}</li>)}
+        </ul>
+        <a href={WA.antesDePagar} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa" data-track-location="antes-de-pagar">
+          <Icon name="wa" size={20} />
+          Consultar antes de pagar
+        </a>
+      </div>
+    </div>
+
+    <div class="h-comp" id="comparativa">
+      <div class="h-comp__t">
+        <h2>Por qué elegir {STELLA.brand}</h2>
+        <p>Compara con el cable y decide.</p>
+      </div>
+      <table>
+        <caption class="h-oculto">Comparativa entre {STELLA.brand} y el cable tradicional</caption>
+        <thead>
+          <tr><th scope="col"><span class="h-oculto">Característica</span></th><th scope="col">{STELLA.brand}</th><th scope="col">Cable tradicional</th></tr>
+        </thead>
+        <tbody>
+          {filas.map(f => <tr><th scope="row">{f.label}</th><td>{f.stella}</td><td>{f.cable}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

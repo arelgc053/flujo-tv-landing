@@ -1,0 +1,27 @@
+---
+// Cierre: última invitación y enlaces a las guías (mismos destinos y textos que ya tenía la portada).
+import { internalSeoLinks } from '../../seoContent';
+import { PRICE_FROM, WA } from '../../homeData';
+import Icon from './Icon.astro';
+---
+<section class="h-sec h-cierre" id="empezar" aria-labelledby="cierre-t">
+  <div class="h-ancho h-cierre__fila">
+    <div data-track-location="cta-final">
+      <h2 id="cierre-t">¿Listo para empezar?</h2>
+      <p>Sin contratos, desde {PRICE_FROM} al mes. Dinos qué equipo tienes y te orientamos.</p>
+      <div class="h-cierre__btns">
+        <a href={WA.contratar} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa">
+          <Icon name="wa" size={22} />
+          Contratar por WhatsApp
+        </a>
+        <a href="#planes" class="h-btn h-btn--linea">Ver planes</a>
+      </div>
+    </div>
+    <nav class="h-guias" aria-labelledby="guias-t">
+      <h2 id="guias-t">Guías útiles</h2>
+      <ul>
+        {internalSeoLinks.home.map(l => <li><a href={l.href}>{l.text}<Icon name="sigue" size={20} /></a></li>)}
+      </ul>
+    </nav>
+  </div>
+</section>

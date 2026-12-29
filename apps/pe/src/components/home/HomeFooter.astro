@@ -1,0 +1,43 @@
+---
+// Pie de la portada: mismos enlaces que el Footer compartido, sin atar el servicio a un solo país.
+import { PRODUCT_NAME, SELLER_NAME } from '@shared/data/stella';
+import { WA } from '../../homeData';
+import { PE_FOOTER_PAGES, PE_SITE_LINKS } from '../../site';
+
+const secciones = [
+  { href: '#planes', label: 'Planes y precios' },
+  { href: '#prueba', label: 'Prueba gratuita' },
+  { href: '#dispositivos', label: 'Dispositivos' },
+  { href: '#descargas', label: 'Descargas' },
+  { href: '#faq', label: 'Preguntas frecuentes' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="h-pie" data-track-location="footer">
+  <div class="h-ancho">
+    <div class="h-pie__fila">
+      <div class="h-pie__marca">
+        <img src="/img/logo.png" alt={SELLER_NAME} width="98" height="48" loading="lazy" />
+        <p>{SELLER_NAME} comercializa {PRODUCT_NAME}. Contratación, pago y soporte por WhatsApp.</p>
+      </div>
+      <nav class="h-pie__nav" aria-label="Pie de página">
+        <div>
+          <p>En esta página</p>
+          <ul>{secciones.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <p>Ayuda</p>
+          <ul>
+            {PE_FOOTER_PAGES.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={WA.consulta} target="_blank" rel="noopener noreferrer">Soporte por WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <p>{SELLER_NAME} en otros países</p>
+          <ul>{PE_SITE_LINKS.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      </nav>
+    </div>
+    <p class="h-pie__legal">&copy; {year} {SELLER_NAME}. {PRODUCT_NAME} es el servicio de streaming que comercializamos.</p>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+---
+// Barra fija de celular: precio y WhatsApp siempre a mano.
+import { PRICE_FROM, WA } from '../../homeData';
+import Icon from './Icon.astro';
+---
+<div class="h-barra" role="complementary" aria-label="Acceso rápido" data-track-location="sticky-movil">
+  <a href="#planes" class="h-btn h-btn--linea">
+    <span class="h-barra__planes">Ver planes <small>desde {PRICE_FROM}</small></span>
+  </a>
+  <a href={WA.contratar} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa">
+    <Icon name="wa" size={20} />
+    WhatsApp
+  </a>
+</div>

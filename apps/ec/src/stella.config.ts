@@ -7,17 +7,17 @@
 // Precios: dólares estadounidenses (moneda de Ecuador), iguales en PE/AR/EC
 // — shared/data/stella.ts. Se eliminó el objeto COUNTRY con precios viejos
 // ($4.99 / $49.99) que convivía con estos y se mostraba en hero, CTA y JSON-LD.
-// Pantallas: 3 simultáneas, como en PE/AR y como declara el producto oficial
-// (antes decía "Hasta 4 dispositivos" en planes y "1 dispositivo" en FAQ).
+// Pantallas: 3 o 4 simultáneas según el plan, como en PE/AR (USD_PLANS.screens).
 // Códigos/APK: shared/data/stella.ts (DOWNLOADS). El 5360989 y el APK 26.3.4
 // quedaron obsoletos.
 
-import { USD_PLANS, SCREENS, CHANNELS_LABEL, effectiveMonthly, totalMonths } from '@shared/data/stella';
+import { USD_PLANS, CHANNELS_LABEL, effectiveMonthly, totalMonths } from '@shared/data/stella';
 
 export interface StellaPlan {
   id: string;
   label: string;
   price: string;
+  screens: string;
   badge?: string;
   bonus?: string;
   featured?: boolean;
@@ -35,6 +35,7 @@ export const STELLA_EC = {
     id: p.id,
     label: LABELS[p.id],
     price: String(p.price),
+    screens: `${p.screens} pantallas simultáneas`,
     badge: p.id === '3m' ? 'Más elegido' : undefined,
     featured: p.id === '3m',
     bonus: p.bonusMonths
@@ -42,9 +43,9 @@ export const STELLA_EC = {
       : undefined,
   })) as StellaPlan[],
 
+  // Solo lo que es igual en los cuatro planes: las pantallas van en cada plan (screens).
   planFeatures: [
     `${CHANNELS_LABEL} en vivo`,
-    `${SCREENS} pantallas simultáneas`,
     'Cine y series a demanda',
     'Full HD y Ultra HD',
     'Soporte vía WhatsApp',

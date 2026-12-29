@@ -20,21 +20,38 @@ export interface UsdPlan {
   months: number;
   bonusMonths: number;
   price: number;
+  /** Pantallas (dispositivos) que se pueden usar a la vez con este plan. */
+  screens: number;
 }
 
 export const USD_PLANS: UsdPlan[] = [
-  { id: '1m', months: 1, bonusMonths: 0, price: 9 },
-  { id: '3m', months: 3, bonusMonths: 0, price: 27 },
-  { id: '6m', months: 6, bonusMonths: 1, price: 49 },
-  { id: '12m', months: 12, bonusMonths: 2, price: 95 },
+  { id: '1m', months: 1, bonusMonths: 0, price: 9, screens: 3 },
+  { id: '3m', months: 3, bonusMonths: 0, price: 27, screens: 3 },
+  { id: '6m', months: 6, bonusMonths: 1, price: 49, screens: 4 },
+  { id: '12m', months: 12, bonusMonths: 2, price: 95, screens: 4 },
 ];
 
 export const USD_SYMBOL = 'US$';
 
-// Datos del producto que ya publicaban PE y AR, y que coinciden con lo que
-// declara el producto oficial (hasta 3 pantallas en todos los países).
-export const SCREENS = 3;
 export const CHANNELS_LABEL = '+1,000 canales';
+
+// Pantallas a la vez: 3 en los planes de 1 y 3 meses, 4 en los de 6 y 12 meses
+// (confirmado por el negocio el 28 dic 2026). El número de cada plan está en USD_PLANS;
+// SCREENS lo resume para los textos de los tres sitios. No escribirlo a mano ni decir
+// que todos los planes permiten lo mismo.
+const screenCounts = USD_PLANS.map(p => p.screens);
+const minScreens = Math.min(...screenCounts);
+const maxScreens = Math.max(...screenCounts);
+const plansWith = (screens: number) =>
+  USD_PLANS.filter(p => p.screens === screens).map(p => p.months).join(' y ');
+
+export const SCREENS = {
+  min: minScreens,
+  max: maxScreens,
+  /** Planes (en meses) que permiten el mínimo y el máximo: "1 y 3" y "6 y 12". */
+  minPlans: plansWith(minScreens),
+  maxPlans: plansWith(maxScreens),
+};
 
 /** Costo mensual efectivo contando los meses gratis (p. ej. 95 / 14 = 6.79). */
 export function effectiveMonthly(plan: UsdPlan): string {

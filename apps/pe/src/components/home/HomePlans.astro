@@ -1,0 +1,121 @@
+---
+// Planes y pago. Los precios salen de shared/data/stella.ts (dólares, confirmados
+// por el negocio): el monto en soles se confirma por WhatsApp, no se publica un tipo de cambio.
+import { CHANNELS_LABEL, SCREENS, USD_PLANS, effectiveMonthly, totalMonths } from '@shared/data/stella';
+import { STELLA } from '../../stella.config';
+import { WA, waPlan } from '../../homeData';
+import { PE_SITE_LINKS } from '../../site';
+import Icon from './Icon.astro';
+
+const mensual = (id: string) => {
+  const p = USD_PLANS.find(u => u.id === id)!;
+  return p.price / totalMonths(p);
+};
+// Destacado con un dato comprobable (el menor costo mensual), no con "el más vendido".
+const masBajo = STELLA.plans.reduce((a, b) => (mensual(b.id) < mensual(a.id) ? b : a)).id;
+
+const planes = STELLA.plans.map(plan => {
+  const u = USD_PLANS.find(p => p.id === plan.id)!;
+  return {
+    ...plan,
+    porMes: `${STELLA.currency}${effectiveMonthly(u)} por mes`,
+    regalo: u.bonusMonths ? `+${u.bonusMonths} ${u.bonusMonths === 1 ? 'mes' : 'meses'} gratis` : null,
+    total: `${totalMonths(u)} meses en total`,
+    masPantallas: u.screens > SCREENS.min,
+    destacado: plan.id === masBajo,
+  };
+});
+
+// Solo lo que es igual en los cuatro planes: las pantallas NO lo son (van en cada tarjeta).
+// Sin "Activación el mismo día": la activación depende de confirmar el pago a mano.
+const incluye = [
+  CHANNELS_LABEL,
+  'Cine y series a demanda',
+  'Calidad Full HD',
+  'Soporte por WhatsApp',
+  'Ayuda con la instalación',
+  'Sin contratos ni permanencia',
+];
+
+// Logotipos en public/img/pagos/. El de Visa ya es la palabra: no se repite el nombre al lado.
+const enPeru = [
+  { nombre: 'Yape', logo: 'yape.svg', ancho: 30, alto: 30 },
+  { nombre: 'Plin', logo: 'plin.webp', ancho: 30, alto: 30 },
+];
+const enOtroPais = [
+  { nombre: 'PayPal', logo: 'paypal.svg', ancho: 22, alto: 26 },
+  { nombre: 'Visa', logo: 'visa.svg', ancho: 58, alto: 19, soloLogo: true },
+  { nombre: 'Mastercard', logo: 'mastercard.svg', ancho: 39, alto: 24 },
+];
+---
+<section class="h-sec" id="planes" aria-labelledby="planes-t">
+  <div class="h-ancho">
+    <div class="h-tit">
+      <h2 id="planes-t">Elige tu plan</h2>
+      <p>Precios en dólares. Los planes de {SCREENS.maxPlans} meses traen meses gratis y <strong>{SCREENS.max} pantallas a la vez</strong>.</p>
+    </div>
+
+    <ul class="h-planes">
+      {planes.map(p => (
+        <li class:list={['h-plan', { 'h-plan--destacado': p.destacado }]}>
+          <h3>{p.label}</h3>
+          {p.destacado && <p class="h-plan__sello">Menor precio por mes</p>}
+          <div class="h-plan__valor">
+            <p class="h-plan__precio"><span>{STELLA.currency}</span>{p.price}</p>
+            <p class="h-plan__mes">{p.porMes}</p>
+          </div>
+          <ul class="h-plan__datos">
+            {p.regalo && <li><strong class="h-plan__regalo">{p.regalo}</strong> <span>{p.total}</span></li>}
+            <li class:list={[{ 'h-plan__mas': p.masPantallas }]}>{p.screens}</li>
+          </ul>
+          <a href={waPlan(p)} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa" data-track-location={`planes-${p.id}`}>
+            <Icon name="wa" size={20} />
+            Contratar {p.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="h-nota h-planes__nota">Al tocar un plan se abre WhatsApp con tu pedido ya escrito. En esta página no se cobra nada.</p>
+
+    <div class="h-incluye">
+      <div>
+        <h3>Todos los planes incluyen</h3>
+        <p>Cambian la duración, los meses gratis y las pantallas: {SCREENS.min} o {SCREENS.max}, según el plan.</p>
+      </div>
+      <ul class="h-oks">
+        {incluye.map(i => <li><Icon name="ok" size={20} />{i}</li>)}
+      </ul>
+    </div>
+
+    <div class="h-pagos" id="pagos">
+      <h3 class="h-pagos__t">Cómo se paga</h3>
+      <div class="h-pagos__pais">
+        <h4>Si estás en Perú</h4>
+        <ul class="h-medios">
+          {enPeru.map(m => (
+            <li><img src={`/img/pagos/${m.logo}`} alt="" width={m.ancho} height={m.alto} loading="lazy" decoding="async" />{m.nombre}</li>
+          ))}
+        </ul>
+        <p>Los precios están en dólares estadounidenses. Antes de pagar te confirmamos por WhatsApp el <strong>monto exacto en soles</strong>.</p>
+        <a href="/paga-con-yape/" class="h-enlace">Ver cómo pagar con Yape o Plin</a>
+      </div>
+      <div class="h-pagos__pais">
+        <h4>Si estás en otro país</h4>
+        <ul class="h-medios">
+          {enOtroPais.map(m => (
+            <li><img src={`/img/pagos/${m.logo}`} alt={m.soloLogo ? m.nombre : ''} width={m.ancho} height={m.alto} loading="lazy" decoding="async" />{!m.soloLogo && m.nombre}</li>
+          ))}
+          <li class="h-medios__otros">Otros según el país</li>
+        </ul>
+        <p><strong>También atendemos a clientes de otros países.</strong> Puedes consultar opciones como PayPal, Visa, Mastercard y otros métodos de pago según tu ubicación. Te confirmamos el importe y las opciones disponibles antes de pagar.</p>
+        <a href={WA.pagos} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--linea" data-track-location="pagos-otro-pais">
+          <Icon name="wa" size={20} />
+          Consultar métodos de pago
+        </a>
+        <p class="h-pagos__sitios">
+          También tenemos página para {PE_SITE_LINKS.map((s, i) => <>{i > 0 && ' y '}<a href={s.href} class="h-enlace">{s.label}</a></>)}.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

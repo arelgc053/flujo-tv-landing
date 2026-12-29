@@ -22,7 +22,7 @@ import Downloads from '@shared/components/Downloads.astro';
 import { waTag } from '@shared/lib/wa';
 import { EC_FOOTER_PAGES, EC_SITE_LINKS } from '../site';
 import { homeAlternates } from '@shared/data/sites';
-import { DOWNLOADS } from '@shared/data/stella';
+import { DOWNLOADS, SCREENS } from '@shared/data/stella';
 
 const TAG = waTag('EC', 'HOME');
 const monthly = STELLA_EC.plans[0];
@@ -38,7 +38,7 @@ const faqItems = [
   },
   {
     q: '¿Puedo cambiar de dispositivo?',
-    a: 'Sí. Cada cuenta permite 3 pantallas a la vez, y puedes cambiar de equipo cuando lo necesites.',
+    a: `Sí, puedes cambiar de equipo cuando lo necesites. Los planes de ${SCREENS.minPlans} meses permiten ${SCREENS.min} pantallas a la vez y los de ${SCREENS.maxPlans} meses, ${SCREENS.max}.`,
   },
   {
     q: '¿Cómo pago desde Ecuador?',
@@ -78,7 +78,7 @@ const faqItems = [
   },
   {
     q: '¿Cuánto cuesta Stella TV en Ecuador?',
-    a: `1 mes $${STELLA_EC.plans[0].price}, 3 meses $${STELLA_EC.plans[1].price}, 6 meses $${STELLA_EC.plans[2].price} (con 1 mes gratis) y 12 meses $${STELLA_EC.plans[3].price} (con 2 meses gratis), en dólares y sin conversiones. Los cuatro planes incluyen lo mismo.`,
+    a: `1 mes $${STELLA_EC.plans[0].price}, 3 meses $${STELLA_EC.plans[1].price}, 6 meses $${STELLA_EC.plans[2].price} (con 1 mes gratis) y 12 meses $${STELLA_EC.plans[3].price} (con 2 meses gratis), en dólares y sin conversiones. Los cuatro planes incluyen el mismo contenido; los de ${SCREENS.minPlans} meses permiten ${SCREENS.min} pantallas a la vez y los de ${SCREENS.maxPlans} meses, ${SCREENS.max}.`,
   },
   {
     q: '¿Cuál es el código de Stella TV para Downloader?',

@@ -20,7 +20,7 @@ import BeforePaying        from '@shared/components/BeforePaying.astro';
 import ContentCategories   from '../components/ContentCategories.astro';
 import { STELLA_AR } from '../stella.config';
 import { AR_DEVICES, AR_DEVICES_NOTE, AR_FOOTER_PAGES, AR_SITE_LINKS } from '../site';
-import { DOWNLOADS } from '@shared/data/stella';
+import { DOWNLOADS, SCREENS } from '@shared/data/stella';
 import { homeAlternates } from '@shared/data/sites';
 import { waTag } from '@shared/lib/wa';
 
@@ -58,7 +58,7 @@ const faqItems = [
   },
   {
     q: '¿Cuánto cuesta Stella TV en Argentina?',
-    a: `1 mes ${STELLA_AR.currency}${p1.price}, 3 meses ${STELLA_AR.currency}${p3.price}, 6 meses ${STELLA_AR.currency}${p6.price} (con 1 mes gratis) y 12 meses ${STELLA_AR.currency}${p12.price} (con 2 meses gratis). Los cuatro planes incluyen exactamente lo mismo; solo cambia la duración.`,
+    a: `1 mes ${STELLA_AR.currency}${p1.price}, 3 meses ${STELLA_AR.currency}${p3.price}, 6 meses ${STELLA_AR.currency}${p6.price} (con 1 mes gratis) y 12 meses ${STELLA_AR.currency}${p12.price} (con 2 meses gratis). Los cuatro planes incluyen el mismo contenido; cambian la duración y las pantallas: ${SCREENS.min} a la vez en los de ${SCREENS.minPlans} meses y ${SCREENS.max} en los de ${SCREENS.maxPlans} meses.`,
   },
   {
     q: '¿Puedo pagar en pesos?',
@@ -86,7 +86,7 @@ const faqItems = [
   },
   {
     q: '¿Cuántas pantallas puedo usar a la vez?',
-    a: 'Cada cuenta incluye 3 pantallas simultáneas, en todos los planes.',
+    a: `Depende del plan: ${SCREENS.min} pantallas simultáneas en los de ${SCREENS.minPlans} meses y ${SCREENS.max} en los de ${SCREENS.maxPlans} meses.`,
   },
   {
     q: '¿Hay contrato o permanencia?',
@@ -171,7 +171,7 @@ const guides = [
     paymentMethods={paymentMethodsWithIcons}
     title="Elegí tu <em>plan</em>"
     subtitle="Precios en dólares · Sin contratos · Sin permanencia"
-    note="Los 4 planes incluyen el mismo contenido — solo cambia la duración."
+    note="Los 4 planes incluyen el mismo contenido — cambian la duración y la cantidad de pantallas."
     paymentNote={STELLA_AR.paymentNote}
   />
 

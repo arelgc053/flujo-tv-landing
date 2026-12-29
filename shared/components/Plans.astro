@@ -5,6 +5,8 @@ interface Plan {
   id: string;
   label: string;
   price: string;
+  /** Pantallas a la vez: cambian según el plan, por eso no van en `features`. */
+  screens?: string;
   badge?: string;
   bonus?: string;
   saving?: string;
@@ -41,7 +43,6 @@ const {
   brand,
   features = [
     '+1,000 Canales',
-    '3 Pantallas',
     'Cine y Series VOD',
     'Calidad Full HD',
     'Soporte 24/7',
@@ -50,7 +51,7 @@ const {
   paymentMethods,
   title = 'Elige tu <em>plan</em>',
   subtitle = 'Sin contratos · Sin permanencia · Actívate hoy',
-  note = 'Todos los planes incluyen el mismo contenido — solo cambia la duración.',
+  note = 'Todos los planes incluyen el mismo contenido — cambian la duración y la cantidad de pantallas.',
   paymentNote,
 } = Astro.props;
 
@@ -81,7 +82,7 @@ const badgeIcon = `<svg width="12" height="12" viewBox="0 0 24 24" fill="current
               <p class="plan-saving">{[plan.bonus, plan.saving].filter(Boolean).join(' · ')}</p>
             )}
             <ul class="plan-features">
-              {features.map(f => (
+              {[features[0], plan.screens, ...features.slice(1)].filter(Boolean).map(f => (
                 <li class="plan-feature">
                   <Fragment set:html={checkIcon} />{f}
                 </li>

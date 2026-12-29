@@ -1,0 +1,37 @@
+---
+// Preguntas agrupadas por tema. <details> nativo: el texto está en el HTML y funciona sin JavaScript.
+import { WA, faqGroups } from '../../homeData';
+import Icon from './Icon.astro';
+---
+<section class="h-sec" id="faq" aria-labelledby="faq-t">
+  <div class="h-ancho">
+    <div class="h-tit">
+      <h2 id="faq-t">Preguntas frecuentes</h2>
+      <p>Toca una pregunta para ver la respuesta.</p>
+    </div>
+    <div class="h-faq">
+      {faqGroups.map(g => (
+        <div class="h-faq__grupo">
+          <h3>{g.title}</h3>
+          {g.items.map(i => (
+            <details>
+              <summary>{i.q}<Icon name="abre" size={22} /></summary>
+              <div>
+                <p>{i.a}</p>
+                {i.links?.map(l => <a href={l.href} class="h-enlace">{l.label}</a>)}
+              </div>
+            </details>
+          ))}
+        </div>
+      ))}
+      <div class="h-faq__ayuda">
+        <h3>¿No encuentras tu respuesta?</h3>
+        <p>Escríbenos y te respondemos por WhatsApp.</p>
+        <a href={WA.consulta} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa" data-track-location="faq">
+          <Icon name="wa" size={20} />
+          Hacer una consulta
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

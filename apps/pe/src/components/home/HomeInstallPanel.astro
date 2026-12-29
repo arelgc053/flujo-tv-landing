@@ -1,0 +1,89 @@
+---
+// Instalación en un equipo: video (solo si existe), pasos breves y ayuda por WhatsApp.
+//
+// El reproductor de Wistia se carga únicamente cuando la persona toca "Ver el video": antes
+// no se le pide nada a Wistia y nunca se reproduce solo. Sin JavaScript, el mismo enlace abre
+// el video en otra pestaña.
+import { DOWNLOADS, PRODUCT_NAME } from '@shared/data/stella';
+import type { Equipo } from '../../homeData';
+import { PE_INSTALL_PATH } from '../../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  equipo: Equipo;
+}
+const { video, pasos, duda, ...equipo } = Astro.props.equipo;
+const { tv, mobile } = DOWNLOADS;
+---
+<div class="h-panel">
+  <h3>Instalar {PRODUCT_NAME} en {equipo.en}</h3>
+
+  {video && (
+    <div>
+      <h4>Mira el video</h4>
+      {video.codigoAnterior && (
+        <div class="h-panel__ojo">
+          <p>Anota primero este código:</p>
+          <strong>{tv.downloaderCode}</strong>
+          <p>El {video.codigoAnterior} del video es anterior.</p>
+        </div>
+      )}
+      <div class="h-video">
+        <a
+          href={`https://fast.wistia.net/embed/iframe/${video.id}`}
+          target="_blank"
+          rel="nofollow noopener"
+          class="h-video__ver"
+          data-titulo={`Video: cómo instalar ${PRODUCT_NAME} en ${equipo.en}`}
+        >
+          <span class="h-video__play"><Icon name="play" size={38} /></span>
+          <strong>Ver el video<span class="h-oculto">: cómo instalar {PRODUCT_NAME} en {equipo.en}</span></strong>
+          <span>{video.duracion} · sin sonido, con textos</span>
+        </a>
+      </div>
+      {video.nota && <p class="h-nota">{video.nota}</p>}
+    </div>
+  )}
+
+  <div>
+    <h4>{video ? 'O sigue los pasos escritos' : 'Sigue estos pasos'}</h4>
+    <ol class="h-guia">
+      {pasos.map(p => (
+        <li>
+          <div>
+            <p set:html={p.html} />
+            {p.con === 'codigo' && <strong class="h-guia__codigo">{tv.downloaderCode}</strong>}
+            {p.con === 'apk' && (
+              <>
+                <a href={mobile.apkUrl} class="h-btn h-btn--claro" rel="nofollow noopener" data-track="apk_download" data-track-label="mobile">
+                  <Icon name="baja" size={22} />
+                  Descargar APK para celular
+                </a>
+                <p class="h-nota">Versión {mobile.version}</p>
+              </>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <a href={`${PE_INSTALL_PATH}${equipo.guia}`} class="h-enlace">Ver la guía detallada para {equipo.en}</a>
+  </div>
+
+  {duda && (
+    <div class="h-panel__duda">
+      <h4>{duda.titulo}</h4>
+      <p set:html={duda.html} />
+      {duda.apkTv && (
+        <a href={tv.apkUrl} class="h-enlace" rel="nofollow noopener" data-track="apk_download" data-track-label="tv">Descargar APK para TV (v{tv.version})</a>
+      )}
+    </div>
+  )}
+
+  <div class="h-panel__ayuda">
+    <p><strong>¿No lograste terminar?</strong> Dinos en qué paso te quedaste y te ayudamos por WhatsApp.</p>
+    <a href={equipo.ayuda} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa" data-track-location={`instalar-${equipo.id}`}>
+      <Icon name="wa" size={20} />
+      Pedir ayuda para instalar
+    </a>
+  </div>
+</div>

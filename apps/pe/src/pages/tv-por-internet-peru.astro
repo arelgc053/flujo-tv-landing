@@ -20,7 +20,7 @@ import { PE_FOOTER_PAGES, PE_SITE_LINKS, PE_SUBPAGE_NAV, PE_INSTALL_PATH } from 
 import InternalSeoLinks from '../components/InternalSeoLinks.astro';
 import { internalSeoLinks, seoContent } from '../seoContent';
 import { STELLA } from '../stella.config';
-import { USD_PLANS, effectiveMonthly } from '@shared/data/stella';
+import { SCREENS, USD_PLANS, effectiveMonthly } from '@shared/data/stella';
 
 const pageSeo = seoContent.tvPorInternetPeru;
 const monthly = STELLA.plans[0];
@@ -46,7 +46,7 @@ const faqItems = [
   },
   {
     q: '¿Mis hijos pueden ver sus canales favoritos?',
-    a: 'Sí. Stella TV incluye canales de entretenimiento, series, películas y más — con 3 pantallas simultáneas, toda la familia encuentra algo que ver a la vez.',
+    a: `Sí. Stella TV incluye canales de entretenimiento, series, películas y más — con ${SCREENS.min} o ${SCREENS.max} pantallas simultáneas, según el plan, toda la familia encuentra algo que ver a la vez.`,
   },
   {
     q: '¿Funciona en mi Smart TV?',

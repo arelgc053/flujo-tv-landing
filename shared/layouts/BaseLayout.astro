@@ -50,6 +50,8 @@ interface Props {
   noindex?: boolean;
   /** false en páginas sin hero de imagen (evita descargar una imagen que no se usa). */
   preloadHero?: boolean;
+  /** false en páginas que sirven su propia tipografía (evita la hoja externa de Google Fonts, que bloquea el render). */
+  webFonts?: boolean;
 }
 
 const {
@@ -74,6 +76,7 @@ const {
   breadcrumb = [],
   noindex = false,
   preloadHero = true,
+  webFonts = true,
 } = Astro.props;
 
 const siteRoot = new URL('/', Astro.site).href;
@@ -199,9 +202,9 @@ const breadcrumbSchema = breadcrumb.length > 0
   <link rel="apple-touch-icon" sizes="180x180" href="/img/oleada-180.png" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  {webFonts && <link rel="preconnect" href="https://fonts.googleapis.com" />}
+  {webFonts && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+  {webFonts && <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />}
 
   <!-- Hero preload: variante liviana en móvil (LCP). Solo en páginas con hero de imagen. -->
   {preloadHero && <link rel="preload" as="image" href="/img/hero-m.webp" media="(max-width: 768px)" fetchpriority="high" />}

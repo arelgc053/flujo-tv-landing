@@ -1,0 +1,43 @@
+---
+// Cabecera de la portada. En celular el menú se abre con un botón que dice "Menú"
+// (con texto: el ícono de tres rayas solo no lo entiende todo el mundo).
+import { SELLER_NAME } from '@shared/data/stella';
+import { WA } from '../../homeData';
+import { PE_HOME_NAV } from '../../site';
+import Icon from './Icon.astro';
+---
+<a class="h-saltar" href="#principal">Saltar al contenido</a>
+<header class="h-cab" data-track-location="navbar">
+  <div class="h-ancho h-cab__fila">
+    <a href="/" class="h-cab__logo" aria-label={`${SELLER_NAME} — inicio`}>
+      <img src="/img/logo.png" alt={SELLER_NAME} width="86" height="42" />
+    </a>
+    <button type="button" class="h-cab__boton" id="menuBoton" aria-expanded="false" aria-controls="menu">
+      <span class="h-cab__rayas" aria-hidden="true"></span>
+      Menú
+    </button>
+    <nav class="h-cab__menu" id="menu" aria-label="Principal">
+      <ul>
+        {PE_HOME_NAV.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <a href={WA.info} target="_blank" rel="noopener noreferrer" class="h-btn h-btn--wa h-cab__wa">
+      <Icon name="wa" size={20} />
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<script>
+  const boton = document.getElementById('menuBoton');
+  const cerrar = () => boton?.setAttribute('aria-expanded', 'false');
+  boton?.addEventListener('click', () => {
+    boton.setAttribute('aria-expanded', String(boton.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.getElementById('menu')?.addEventListener('click', e => {
+    if ((e.target as Element).closest('a')) cerrar();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && boton?.getAttribute('aria-expanded') === 'true') { cerrar(); boton.focus(); }
+  });
+</script>

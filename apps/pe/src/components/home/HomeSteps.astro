@@ -1,0 +1,38 @@
+---
+// Cómo se contrata, en 3 pasos, y la confusión más común: código ≠ contraseña.
+import { DOWNLOADS } from '@shared/data/stella';
+import { seoContent } from '../../seoContent';
+
+const { steps, subtitle } = seoContent.home.howItWorks;
+---
+<section class="h-sec" id="ventajas" aria-labelledby="pasos-t">
+  <div class="h-ancho">
+    <div class="h-tit">
+      <h2 id="pasos-t">Cómo contratar, paso a paso</h2>
+      <p>{subtitle}</p>
+    </div>
+    <ol class="h-pasos">
+      {steps.map((s, i) => (
+        <li>
+          <span class="h-pasos__n" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="h-dif">
+      <h3 class="h-dif__t">El código no es tu contraseña</h3>
+      <dl>
+        <div>
+          <dt><span class="h-dif__ej">{DOWNLOADS.tv.downloaderCode}</span>Código Downloader</dt>
+          <dd>Sirve para <strong>descargar la aplicación</strong> en tu televisor. Es el mismo para todas las personas.</dd>
+        </div>
+        <div>
+          <dt><span class="h-dif__ej h-dif__ej--clave" aria-hidden="true">••••••</span>Usuario y contraseña</dt>
+          <dd>Sirven para <strong>entrar a tu cuenta</strong> ya activada. Son solo tuyos y te los enviamos por WhatsApp.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

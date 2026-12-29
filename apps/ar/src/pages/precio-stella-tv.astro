@@ -16,7 +16,7 @@ import WhatsAppFloat   from '@shared/components/WhatsAppFloat.astro';
 import StickyMobileCTA from '@shared/components/StickyMobileCTA.astro';
 import { STELLA_AR } from '../stella.config';
 import { AR_FOOTER_PAGES, AR_SITE_LINKS } from '../site';
-import { USD_PLANS, effectiveMonthly, totalMonths } from '@shared/data/stella';
+import { SCREENS, USD_PLANS, effectiveMonthly, totalMonths } from '@shared/data/stella';
 import { waTag } from '@shared/lib/wa';
 
 const TAG = waTag('AR', 'PRECIOS');
@@ -47,7 +47,7 @@ const faqItems = [
   },
   {
     q: '¿Todos los planes incluyen lo mismo?',
-    a: `Sí: ${STELLA_AR.planFeatures.join(', ').toLowerCase()}. Solo cambia la duración y, por los meses gratis, cuánto sale cada mes.`,
+    a: `El servicio es el mismo: ${STELLA_AR.planFeatures.join(', ').toLowerCase()}. Cambian la duración, las pantallas simultáneas (${SCREENS.min} en los planes de ${SCREENS.minPlans} meses, ${SCREENS.max} en los de ${SCREENS.maxPlans}) y, por los meses gratis, cuánto sale cada mes.`,
   },
   {
     q: '¿Cómo funcionan los meses gratis?',
@@ -113,7 +113,7 @@ const guides = [
     eyebrow="Precios actualizados"
     title="Precio de Stella TV"
     titleEm="en Argentina"
-    intro="Cuatro planes con el mismo contenido: cambia la duración y cuánto sale cada mes. Los precios están en dólares y pagás con medios locales; el importe en pesos te lo confirmamos antes de pagar."
+    intro="Cuatro planes con el mismo contenido: cambian la duración, la cantidad de pantallas y cuánto sale cada mes. Los precios están en dólares y pagás con medios locales; el importe en pesos te lo confirmamos antes de pagar."
     facts={[
       { label: '1 mes', value: `${C}${p1.price}` },
       { label: '3 meses', value: `${C}${p3.price}` },

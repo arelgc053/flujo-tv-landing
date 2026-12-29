@@ -5,8 +5,8 @@ export const PE_INSTALL_PATH = '/instalar-stella-tv/';
 
 export const PE_HOME_NAV = [
   { href: '#planes', label: 'Planes' },
+  { href: '#prueba', label: 'Prueba gratuita' },
   { href: '#dispositivos', label: 'Dispositivos' },
-  { href: '#descargas', label: 'Descargas' },
   { href: PE_INSTALL_PATH, label: 'Instalar' },
   { href: '#faq', label: 'Preguntas' },
 ];

@@ -6,12 +6,13 @@
 // El pago sigue siendo con Yape o Plin y el monto final en soles se confirma
 // por WhatsApp ANTES de pagar: no se publica un tipo de cambio.
 
-import { USD_PLANS, USD_SYMBOL, SCREENS, CHANNELS_LABEL, effectiveMonthly, totalMonths } from '@shared/data/stella';
+import { USD_PLANS, USD_SYMBOL, CHANNELS_LABEL, effectiveMonthly, totalMonths } from '@shared/data/stella';
 
 export interface StellaPlan {
   id: string;
   label: string;
   price: string;
+  screens: string;
   badge?: string;
   bonus?: string;
   saving?: string;
@@ -29,15 +30,16 @@ export const STELLA = {
     id: p.id,
     label: LABELS[p.id],
     price: String(p.price),
+    screens: `${p.screens} pantallas a la vez`,
     badge: p.id === '3m' ? 'Más vendido' : undefined,
     featured: p.id === '3m',
     bonus: p.bonusMonths ? `+${p.bonusMonths} ${p.bonusMonths === 1 ? 'mes gratis' : 'meses gratis'} — ${totalMonths(p)} meses en total` : undefined,
     saving: p.bonusMonths ? `Equivale a ${USD_SYMBOL}${effectiveMonthly(p)} por mes` : undefined,
   })) as StellaPlan[],
 
+  // Solo lo que es igual en los cuatro planes: las pantallas van en cada plan (screens).
   planFeatures: [
     `${CHANNELS_LABEL}`,
-    `${SCREENS} pantallas`,
     'Cine y series a demanda',
     'Calidad Full HD',
     'Soporte por WhatsApp',

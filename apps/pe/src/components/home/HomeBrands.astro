@@ -1,0 +1,57 @@
+---
+// Resuelve la duda más frecuente: "buscaba Oleada TV y me piden instalar Stella TV".
+// Oleada = marca que atiende. Stella = aplicación. No es una fusión ni un cambio de nombre.
+//
+// "Qué puedes ver" describe tipos de contenido, sin catálogos, ligas ni marcas ajenas.
+import { PRODUCT_NAME, SELLER_NAME } from '@shared/data/stella';
+import Icon from './Icon.astro';
+
+const contenido = [
+  { icon: 'vivo', title: 'TV en vivo', desc: 'Canales nacionales e internacionales, en directo.' },
+  { icon: 'deporte', title: 'Deportes en vivo', desc: 'Canales deportivos. La programación depende de cada canal.' },
+  { icon: 'cine', title: 'Cine', desc: 'Películas a demanda, para verlas a la hora que quieras.' },
+  { icon: 'series', title: 'Series', desc: 'Series a demanda, para avanzar a tu ritmo.' },
+];
+---
+<section class="h-sec h-sec--hondo" id="oleada-y-stella" aria-labelledby="marcas-t">
+  <div class="h-ancho">
+    <div class="h-marcas">
+      <div class="h-marcas__intro">
+        <h2 id="marcas-t"><span>{SELLER_NAME} te atiende.</span> <span>{PRODUCT_NAME} es la aplicación.</span></h2>
+        <p>¿Llegaste buscando {SELLER_NAME} y la aplicación se llama {PRODUCT_NAME}? Estás en el lugar correcto.</p>
+      </div>
+      <ul class="h-marcas__par">
+        <li>
+          <img src="/img/marca-oleada-144.webp" alt="" width="72" height="72" loading="lazy" decoding="async" />
+          <div>
+            <h3>{SELLER_NAME}</h3>
+            <p class="h-marcas__rol">La marca que te atiende</p>
+            <p>Con nosotros contratas, pagas y recibes ayuda para instalar, renovar y resolver dudas. Todo por WhatsApp.</p>
+          </div>
+        </li>
+        <li>
+          <img src="/img/app-stella-144.webp" alt={`Ícono de la aplicación ${PRODUCT_NAME}`} width="72" height="72" loading="lazy" decoding="async" />
+          <div>
+            <h3>{PRODUCT_NAME}</h3>
+            <p class="h-marcas__rol">La aplicación que instalas</p>
+            <p>Es la que abres en tu televisor o celular, y se reconoce por este ícono. Entras con el usuario y la contraseña que te enviamos.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="h-ver" id="contenido">
+      <h2 class="h-ver__t">Qué puedes ver</h2>
+      <ul>
+        {contenido.map(c => (
+          <li>
+            <Icon name={c.icon} size={30} />
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="h-nota">Los canales y el catálogo pueden cambiar. Si buscas algo en particular, pregúntanos antes de contratar.</p>
+    </div>
+  </div>
+</section>
